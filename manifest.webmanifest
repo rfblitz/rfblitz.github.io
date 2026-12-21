@@ -1,0 +1,15 @@
+{
+  "name": "RF Blitz",
+  "short_name": "RF Blitz",
+  "description": "Quick RF math practice for design reviews and meetings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff4ec",
+  "theme_color": "#eff4ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

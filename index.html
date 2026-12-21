@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RF Blitz: mental math for RF engineers</title>
+  <meta name="description" content="Timed practice for the RF math that comes up in design reviews: dBm to watts, noise floor, IP3, noise figure, EVM and more.">
+  <meta name="theme-color" content="#eff4ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111917" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="RF Blitz">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p class="noscript">RF Blitz needs JavaScript to run.</p></noscript>
+
+  <main id="home" class="screen">
+    <div class="home-grid">
+      <section class="intro">
+        <h1>RF Blitz</h1>
+        <p class="lede">Quick RF math practice for design reviews and meetings.</p>
+        <div class="start">
+          <button id="start-blitz" class="btn primary" type="button">Start 60-second blitz</button>
+          <button id="start-practice" class="btn" type="button">Practice without a timer</button>
+        </div>
+        <p id="best" class="note" aria-live="polite"></p>
+        <div id="home-progress"></div>
+        <div id="home-ruler"></div>
+        <p class="note"><a href="#shortcuts">See all shortcuts</a></p>
+      </section>
+      <section class="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title">Topics</h2>
+        <div id="topic-list"></div>
+        <p id="unlock-note" class="note">Need a locked topic today? <button id="unlock-all" class="link" type="button">Unlock all topics</button></p>
+        <p class="note">Topics you miss or answer slowly come up more often. Progress stays in this browser unless you save a backup.
+          <button id="clear" class="link" type="button">Reset progress</button></p>
+      </section>
+    </div>
+  </main>
+
+  <main id="play" class="screen" hidden>
+    <div id="bar" class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
+    <header class="play-top">
+      <span id="clock" class="num"></span>
+      <span id="score" class="num"></span>
+      <button id="end" class="link" type="button">End round</button>
+    </header>
+    <p id="flash" class="flash" role="status"></p>
+    <section class="stage">
+      <p id="q-topic" class="q-topic"></p>
+      <h2 class="question"><span id="q-ask" class="q-ask"></span><span id="q-text" class="q-text num"></span></h2>
+      <ol id="q-chain" class="chain" hidden></ol>
+      <div id="entry">
+        <div id="answer" class="answer num" aria-live="polite"><span id="a-prefix"></span><span id="a-value"></span><span class="caret" aria-hidden="true"></span><span id="a-unit" class="unit"></span></div>
+        <p id="q-tol" class="note"></p>
+      </div>
+      <div id="feedback" class="feedback" hidden>
+        <p class="fb-answer"><span id="fb-label"></span> <strong id="fb-value" class="num"></strong> <span id="fb-exact" class="note"></span></p>
+        <p id="fb-yours" class="fb-yours"></p>
+        <ol id="fb-steps" class="steps num"></ol>
+        <div id="fb-ruler"></div>
+        <button id="next" class="btn primary" type="button">Next question</button>
+      </div>
+    </section>
+    <div id="keys" class="keys">
+      <div class="desk-keys">
+        <button class="btn primary" type="button" data-key="Enter">Submit <kbd>Enter</kbd></button>
+        <button class="btn" type="button" data-key="show">Show answer <kbd>S</kbd></button>
+      </div>
+      <div class="keypad" role="group" aria-label="Number keypad">
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="Backspace" class="fn" aria-label="Delete">⌫</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="show" class="fn">Show</button>
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="Enter" class="enter">Enter</button>
+        <button type="button" data-key="-" aria-label="Plus or minus">±</button><button type="button" data-key="0">0</button><button type="button" data-key="." aria-label="Decimal point">.</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="results" class="screen" hidden>
+    <h1 id="r-title" tabindex="-1"></h1>
+    <p id="r-summary" class="lede"></p>
+    <div class="start">
+      <button id="again" class="btn primary" type="button">Play again</button>
+      <button id="drill" class="btn" type="button">Practice what you missed</button>
+      <a class="btn" href="#">Change topics</a>
+    </div>
+    <div id="r-progress"></div>
+    <ul id="r-news" class="news"></ul>
+    <ol id="r-list" class="review"></ol>
+  </main>
+
+  <main id="shortcuts" class="screen" hidden>
+    <p class="note"><a href="#">Back to the game</a></p>
+    <h1 tabindex="-1">Shortcuts</h1>
+    <p class="lede">Almost everything here comes from two facts: 3 dB is ×2 in power, and 10 dB is ×10. For voltage, double the dB: 6 dB is ×2 and 20 dB is ×10.</p>
+    <div id="ref-ruler"></div>
+    <div id="ref-list"></div>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="progress.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
